@@ -1,0 +1,96 @@
+# 智慧课堂UI现代化主题配置文件
+# Theme Configuration for Classroom UI Modernization
+
+# 颜色系统 (Color System)
+colors:
+  # 深色主题 (Dark Theme)
+  dark:
+    background: "#1d1d1f"
+    card_bg: "#2d2d2f"
+    card_bg_hover: "#3d3d3f"
+    text_primary: "#f5f5f7"
+    text_secondary: "#a1a1a6"
+    accent: "#0071e3"
+    success: "#30d158"
+    warning: "#ff9f0a"
+    error: "#ff3b30"
+  
+  # 浅色主题 (Light Theme)
+  light:
+    background: "#ffffff"
+    card_bg: "#f5f5f7"
+    card_bg_hover: "#e8e8ed"
+    text_primary: "#1d1d1f"
+    text_secondary: "#6e6e73"
+    accent: "#0071e3"
+    success: "#30d158"
+    warning: "#ff9f0a"
+    error: "#ff3b30"
+
+# 渐变系统 (Gradient System)
+gradients:
+  purple:
+    colors: ["#6366f1", "#8b5cf6"]
+    direction: "vertical"
+  green:
+    colors: ["#10b981", "#34d399"]
+    direction: "vertical"
+  orange:
+    colors: ["#f59e0b", "#fbbf24"]
+    direction: "vertical"
+  blue:
+    colors: ["#3b82f6", "#60a5fa"]
+    direction: "vertical"
+
+# 间距系统 (Spacing System)
+spacing:
+  xs: 8
+  sm: 16
+  md: 24
+  lg: 32
+  xl: 48
+
+# 圆角系统 (Border Radius System)
+radius:
+  sm: 8
+  md: 12
+  lg: 16
+  xl: 24
+
+# 阴影系统 (Shadow System)
+shadow:
+  light:
+    offset_x: 0
+    offset_y: 2
+    blur_radius: 8
+    color: "rgba(0, 0, 0, 0.1)"
+  medium:
+    offset_x: 0
+    offset_y: 4
+    blur_radius: 16
+    color: "rgba(0, 0, 0, 0.2)"
+
+# 动画系统 (Animation System)
+animation:
+  duration:
+    fast: 150
+    normal: 300
+    slow: 500
+  easing: "OutCubic"
+  hover_scale: 1.02
+  click_scale: 0.95
+
+# 字体系统 (Typography System)
+typography:
+  font_size:
+    hero: 48
+    h1: 32
+    h2: 24
+    h3: 20
+    body: 16
+    caption: 12
+  font_weight:
+    regular: 400
+    medium: 500
+    semibold: 600
+    bold: 700

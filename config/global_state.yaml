@@ -1,0 +1,10 @@
+alert_count: 0
+attention_rate: 0.0
+current_page: dashboard
+is_paused: false
+is_running: false
+layout_mode: compact
+selected_student: 123
+theme: dark
+total_students: 0
+video_source: D:/毕业设计app开发/val_original.mp4

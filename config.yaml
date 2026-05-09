@@ -1,0 +1,165 @@
+system:
+  app_name: 课堂学生行为分析系统
+  version: 1.0.0
+  log_level: INFO
+  log_file: logs/app.log
+
+video_input:
+  default_camera_id: 0
+  supported_formats:
+    - mp4
+    - avi
+    - mov
+    - mkv
+  frame_skip: 0
+
+detection:
+  model_type: yolo11
+  model_path: models/best.pt
+  device: cuda
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+  input_size:
+    - 640
+    - 640
+  class_mapping:
+    0: HAND_UP
+    1: READING
+    2: WRITING
+    3: USING_DEVICE
+    4: HEAD_DOWN
+    5: SLEEPING
+
+tracking:
+  track_thresh: 0.4
+  track_buffer: 90
+  match_thresh: 0.5
+  min_box_area: 200
+
+behavior_states:
+  - id: 0
+    name: 举手
+    color:
+      - 76
+      - 175
+      - 80
+    label: HAND_UP
+  - id: 1
+    name: 阅读
+    color:
+      - 0
+      - 188
+      - 212
+    label: READING
+  - id: 2
+    name: 写作
+    color:
+      - 255
+      - 235
+      - 59
+    label: WRITING
+  - id: 3
+    name: 使用电子设备
+    color:
+      - 244
+      - 67
+      - 54
+    label: USING_DEVICE
+  - id: 4
+    name: 低头
+    color:
+      - 255
+      - 152
+      - 0
+    label: HEAD_DOWN
+  - id: 5
+    name: 睡觉/趴桌
+    color:
+      - 156
+      - 39
+      - 176
+    label: SLEEPING
+
+gui:
+  window_width: 1280
+  window_height: 800
+  video_display_size:
+    - 640
+    - 480
+  update_interval: 33
+  chart_update_interval: 1000  # 图表更新间隔（毫秒），默认每秒更新一次
+  max_history_points: 10  # 折线图最大历史数据点数
+  max_alerts: 50  # 告警面板最大告警数量
+  theme:
+    default_theme: elegant_light
+    theme_dir: gui/themes
+    fallback_enabled: true
+    available_themes:
+      - elegant_dark
+      - elegant_light
+
+database:
+  type: sqlite
+  path: data/classroom_analysis.db
+
+export:
+  default_format: excel
+  output_directory: exports
+
+alert:
+  enabled: true
+  rules:
+    - rule_id: individual_device_usage
+      rule_type: individual
+      enabled: true
+      description: 学生使用电子设备超过30秒
+      condition:
+        behavior_state: USING_DEVICE
+        duration_threshold: 30
+        severity: high
+    - rule_id: individual_head_down
+      rule_type: individual
+      enabled: true
+      description: 学生持续低头超过60秒
+      condition:
+        behavior_state: HEAD_DOWN
+        duration_threshold: 60
+        severity: medium
+    - rule_id: individual_sleeping
+      rule_type: individual
+      enabled: true
+      description: 学生睡觉/趴桌超过30秒
+      condition:
+        behavior_state: SLEEPING
+        duration_threshold: 30
+        severity: high
+    - rule_id: class_low_attention
+      rule_type: class
+      enabled: true
+      description: 班级专注率低于50%持续5分钟
+      condition:
+        attention_rate_threshold: 0.5
+        duration_threshold: 300
+        severity: high
+
+analysis:
+  frame_rate: 30
+  statistics_update_interval: 1.0
+  attention_states:
+    - HAND_UP
+    - READING
+    - WRITING
+  report_generation:
+    include_charts: true
+    include_timeline: true
+
+monitoring:
+  interval_seconds: 1.0
+  max_history_size: 300
+  performance_thresholds:
+    fps_min: 15.0
+    fps_max: 60.0
+    memory_mb_max: 2048.0
+    detection_latency_ms_max: 200.0
+    database_operation_ms_max: 1000.0
+    cpu_usage_percent_max: 80.0

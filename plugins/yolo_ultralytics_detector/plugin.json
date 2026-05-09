@@ -1,0 +1,56 @@
+{
+    "name": "yolo_ultralytics_detector",
+    "version": "3.0.0",
+    "description": "Ultralytics YOLO检测器插件，支持YOLOv8/v9/v10/v11及未来版本（当前使用YOLOv11）",
+    "author": "System Developer",
+    "dependencies": ["ultralytics", "torch", "torchvision", "opencv-python"],
+    "min_system_version": "1.0.0",
+    "api_version": "1.0.0",
+    "plugin_type": "detector",
+    "entry_point": "yolo_ultralytics_plugin",
+    "compatibility": ["1.0.0", "1.1.0", "1.2.0", "2.0.0"],
+    "config_schema": {
+        "model_path": {
+            "type": "string",
+            "required": true,
+            "description": "YOLOv8模型文件路径"
+        },
+        "confidence_threshold": {
+            "type": "number",
+            "default": 0.25,
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "置信度阈值"
+        },
+        "iou_threshold": {
+            "type": "number",
+            "default": 0.45,
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "IoU阈值"
+        },
+        "max_detections": {
+            "type": "integer",
+            "default": 300,
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "最大检测数量"
+        },
+        "input_size": {
+            "type": "integer",
+            "default": 640,
+            "description": "输入尺寸"
+        },
+        "device": {
+            "type": "string",
+            "default": "cpu",
+            "enum": ["cpu", "cuda", "mps"],
+            "description": "推理设备"
+        },
+        "half_precision": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否使用半精度推理"
+        }
+    }
+}

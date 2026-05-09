@@ -1,0 +1,379 @@
+# Apple风格主题配置文件
+# 参考: .kiro/specs/classroom-ui-redesign/design.md
+# 需求: 1.1, 1.2, 1.5, 22.7
+
+# ============================================================================
+# 颜色系统 (Color System)
+# ============================================================================
+
+colors:
+  # 深色主题 (Dark Theme) - 默认主题
+  dark:
+    # 背景色 (Background Colors)
+    background: "#1d1d1f"           # 深空灰 (Apple官网背景)
+    card_bg: "#2d2d2f"              # 卡片背景
+    card_bg_hover: "#3d3d3f"        # 卡片悬停背景
+    
+    # 文字颜色 (Text Colors)
+    text_primary: "#f5f5f7"         # 主要文字 (高对比度)
+    text_secondary: "#a1a1a6"       # 次要文字 (半透明)
+    text_tertiary: "#6e6e73"        # 三级文字 (更淡)
+    
+    # 强调色 (Accent Colors)
+    accent: "#0071e3"               # Apple蓝 (主要操作)
+    accent_hover: "#0077ed"         # 悬停状态
+    success: "#30d158"              # 成功 (绿色)
+    warning: "#ff9f0a"              # 警告 (橙色)
+    error: "#ff3b30"                # 错误 (红色)
+    info: "#64d2ff"                 # 信息 (浅蓝)
+    
+    # 毛玻璃效果 (Glassmorphism)
+    glass_bg: "rgba(45, 45, 47, 0.85)"  # 85%透明度
+    glass_blur: 20                       # 模糊半径 (px)
+    
+    # 阴影 (Shadows)
+    shadow_light: "rgba(0, 0, 0, 0.1)"   # 轻微阴影
+    shadow_medium: "rgba(0, 0, 0, 0.2)"  # 中等阴影
+    shadow_heavy: "rgba(0, 0, 0, 0.3)"   # 重阴影
+    
+    # 边框 (Borders)
+    border_color: "rgba(255, 255, 255, 0.1)"  # 半透明边框
+    divider_color: "rgba(255, 255, 255, 0.05)" # 分割线
+  
+  # 浅色主题 (Light Theme)
+  light:
+    # 背景色 (Background Colors)
+    background: "#ffffff"           # 纯白
+    card_bg: "#f5f5f7"              # 卡片背景 (浅灰)
+    card_bg_hover: "#e8e8ed"        # 卡片悬停背景
+    
+    # 文字颜色 (Text Colors)
+    text_primary: "#1d1d1f"         # 主要文字 (深色)
+    text_secondary: "#6e6e73"       # 次要文字
+    text_tertiary: "#a1a1a6"        # 三级文字
+    
+    # 强调色 (Accent Colors) - 与深色主题相同
+    accent: "#0071e3"
+    accent_hover: "#0077ed"
+    success: "#30d158"
+    warning: "#ff9f0a"
+    error: "#ff3b30"
+    info: "#64d2ff"
+    
+    # 毛玻璃效果 (Glassmorphism)
+    glass_bg: "rgba(245, 245, 247, 0.90)"  # 90%透明度
+    glass_blur: 20
+    
+    # 阴影 (Shadows)
+    shadow_light: "rgba(0, 0, 0, 0.05)"
+    shadow_medium: "rgba(0, 0, 0, 0.1)"
+    shadow_heavy: "rgba(0, 0, 0, 0.15)"
+    
+    # 边框 (Borders)
+    border_color: "rgba(0, 0, 0, 0.1)"
+    divider_color: "rgba(0, 0, 0, 0.05)"
+
+# ============================================================================
+# 间距系统 (Spacing System)
+# ============================================================================
+
+spacing:
+  xs: 8       # 极小间距 (元素内部)
+  sm: 16      # 小间距 (基础单位，卡片间距)
+  md: 24      # 中等间距 (组件间距)
+  lg: 32      # 大间距 (区块间距)
+  xl: 48      # 超大间距 (页面区域间距)
+  xxl: 64     # 特大间距 (页面顶部)
+
+# ============================================================================
+# 圆角系统 (Border Radius System)
+# ============================================================================
+
+radius:
+  sm: 8       # 小圆角 (按钮)
+  md: 12      # 中圆角 (小卡片、下拉菜单)
+  lg: 16      # 大圆角 (大卡片、视频区域)
+  xl: 24      # 超大圆角 (特殊元素)
+  full: 9999  # 完全圆形 (圆形按钮、头像)
+
+# ============================================================================
+# 字体系统 (Typography System)
+# ============================================================================
+
+typography:
+  # 字号 (Font Sizes)
+  font_size:
+    hero: 48      # 超大标题 (页面主标题)
+    h1: 32        # 一级标题
+    h2: 24        # 二级标题
+    h3: 20        # 三级标题
+    body: 16      # 正文
+    body_sm: 14   # 小正文
+    caption: 12   # 说明文字
+  
+  # 字重 (Font Weights)
+  font_weight:
+    light: 300      # 细体
+    regular: 400    # 常规
+    medium: 500     # 中等
+    semibold: 600   # 半粗
+    bold: 700       # 粗体
+  
+  # 行高 (Line Heights)
+  line_height:
+    tight: 1.2    # 紧凑 (标题)
+    normal: 1.5   # 正常 (正文)
+    loose: 1.8    # 宽松 (长文本)
+  
+  # 字体族 (Font Family)
+  font_family: "Segoe UI, SF Pro Display, -apple-system, system-ui, sans-serif"
+
+# ============================================================================
+# 动画系统 (Animation System)
+# ============================================================================
+
+animation:
+  # 动画时长 (Duration in milliseconds)
+  duration:
+    fast: 150     # 快速 (按钮点击、悬停)
+    normal: 300   # 正常 (页面切换、对话框)
+    slow: 500     # 慢速 (数值变化、大型元素)
+  
+  # 缓动函数 (Easing Functions)
+  # 使用QEasingCurve枚举值
+  easing:
+    default: "OutCubic"       # 默认 (大多数动画)
+    in_out: "InOutCubic"      # 双向 (页面切换)
+    spring: "OutBack"         # 弹性 (特殊效果)
+  
+  # 动画参数 (Animation Parameters)
+  hover_scale: 1.02     # 悬停放大比例
+  click_scale: 0.95     # 点击缩小比例
+  fade_opacity: 0.0     # 淡出透明度
+
+# ============================================================================
+# 阴影系统 (Shadow System)
+# ============================================================================
+
+shadow:
+  # 阴影参数: [offset_x, offset_y, blur_radius, color]
+  light:
+    offset_x: 0
+    offset_y: 2
+    blur_radius: 8
+    # color在dark/light主题中定义
+  
+  medium:
+    offset_x: 0
+    offset_y: 4
+    blur_radius: 16
+  
+  heavy:
+    offset_x: 0
+    offset_y: 8
+    blur_radius: 32
+
+# ============================================================================
+# 组件特定配置 (Component-Specific Settings)
+# ============================================================================
+
+components:
+  # 导航栏 (Navigation Bar)
+  navigation_bar:
+    height: 52                    # Apple标准高度
+    blur_enabled: true            # 启用毛玻璃效果
+    show_shadow_on_scroll: true   # 滚动时显示阴影
+  
+  # 指标卡片 (Metrics Card)
+  metrics_card:
+    height: 120                   # 固定高度
+    padding: 24                   # 内边距
+    value_font_size: 48           # 数值字号
+    label_font_size: 16           # 标签字号
+    icon_size: 24                 # 图标尺寸
+  
+  # 视频显示 (Video Display)
+  video_display:
+    min_width_percentage: 60      # 最小宽度占比
+    detection_box_width: 2        # 检测框线宽
+    label_padding: 8              # 标签内边距
+    label_font_size: 12           # 标签字号
+  
+  # 行为统计卡片 (Behavior Stats Card)
+  behavior_stats_card:
+    height: 72                    # 卡片高度
+    progress_bar_height: 4        # 进度条高度
+    icon_size: 24                 # 图标尺寸
+    name_font_size: 14            # 名称字号
+    count_font_size: 24           # 数量字号
+  
+  # 告警卡片 (Alert Card)
+  alert_card:
+    banner_height: 60             # 横幅高度
+    border_width: 4               # 左侧边框宽度
+    auto_dismiss_duration: 3000   # 自动消失时间 (ms)
+  
+  # 饼图 (Pie Chart)
+  pie_chart:
+    size: 500                     # 固定尺寸 (正方形)
+    percentage_font_size: 16      # 百分比字号
+    center_total_font_size: 32    # 中心总数字号
+  
+  # 折线图 (Line Chart)
+  line_chart:
+    height: 400                   # 固定高度
+    line_width: 2                 # 线宽
+    point_size: 6                 # 数据点尺寸
+    point_hover_scale: 1.5        # 悬停放大比例
+  
+  # 学生选择器 (Student Selector)
+  student_selector:
+    height: 44                    # iOS标准触摸目标
+    list_item_height: 36          # 列表项高度
+  
+  # 按钮 (Button)
+  button:
+    min_width: 88                 # 最小宽度
+    min_height: 36                # 最小高度
+    padding_horizontal: 16        # 水平内边距
+    padding_vertical: 8           # 垂直内边距
+    icon_size: 16                 # 图标尺寸
+  
+  # Toast通知 (Toast)
+  toast:
+    min_width: 300                # 最小宽度
+    max_width: 400                # 最大宽度
+    padding: 16                   # 内边距
+    auto_hide_duration: 3000      # 自动隐藏时间 (ms)
+    max_visible_count: 3          # 最多同时显示数量
+
+# ============================================================================
+# 性能配置 (Performance Settings)
+# ============================================================================
+
+performance:
+  # GPU加速 (GPU Acceleration)
+  gpu_acceleration_enabled: true
+  
+  # 毛玻璃效果 (Glassmorphism)
+  glassmorphism_enabled: true
+  glassmorphism_auto_disable_threshold: 30  # FPS阈值，低于此值自动禁用
+  
+  # 动画 (Animation)
+  animation_enabled: true
+  animation_auto_reduce_threshold: 30       # FPS阈值，低于此值自动降低复杂度
+  target_fps: 60                            # 目标帧率
+  min_fps: 30                               # 最低可接受帧率
+  
+  # 缓存 (Cache)
+  chart_cache_enabled: true
+  chart_cache_max_size: 100                 # 最大缓存项数
+  
+  # 延迟加载 (Lazy Loading)
+  lazy_loading_enabled: true
+  
+  # 内存管理 (Memory Management)
+  auto_cleanup_threshold: 80                # 内存使用百分比阈值
+
+# ============================================================================
+# 辅助功能配置 (Accessibility Settings)
+# ============================================================================
+
+accessibility:
+  # 对比度 (Contrast)
+  min_contrast_ratio: 4.5         # WCAG AA标准
+  high_contrast_mode: false       # 高对比度模式
+  
+  # 字体 (Font)
+  font_scale_min: 0.8             # 最小字体缩放
+  font_scale_max: 1.5             # 最大字体缩放
+  font_scale_default: 1.0         # 默认字体缩放
+  
+  # 动画 (Animation)
+  reduce_motion: false            # 减少动画 (用于动作敏感用户)
+  
+  # 焦点指示器 (Focus Indicator)
+  focus_indicator_width: 2        # 焦点边框宽度
+  focus_indicator_color: "#0071e3"  # 焦点边框颜色
+
+# ============================================================================
+# 布局配置 (Layout Settings)
+# ============================================================================
+
+layout:
+  # 响应式断点 (Responsive Breakpoints)
+  breakpoints:
+    wide: 1400        # 宽屏模式阈值 (px)
+    standard: 1000    # 标准模式阈值 (px)
+    # 小于standard为紧凑模式
+  
+  # 最小分辨率 (Minimum Resolution)
+  min_width: 1024
+  min_height: 768
+  
+  # 推荐分辨率 (Recommended Resolution)
+  recommended_width: 1920
+  recommended_height: 1080
+
+# ============================================================================
+# 默认配置 (Default Settings)
+# ============================================================================
+
+defaults:
+  theme: "dark"                   # 默认主题 (dark/light)
+  layout_mode: "auto"             # 默认布局模式 (auto/wide/standard/compact)
+  default_page: "monitor"         # 默认页面 (monitor/dashboard)
+  language: "zh_CN"               # 默认语言
+
+# ============================================================================
+# 使用说明 (Usage Instructions)
+# ============================================================================
+
+# 1. 颜色使用:
+#    - 使用colors.dark或colors.light中定义的颜色
+#    - 确保文字与背景对比度符合WCAG AA标准 (至少4.5:1)
+#    - 深色模式使用柔和的颜色 (降低饱和度)
+#    - 浅色模式使用鲜艳的颜色 (提高饱和度)
+
+# 2. 间距使用:
+#    - 优先使用spacing中定义的值
+#    - 不要使用任意间距值
+#    - 基础单位为16px (sm)
+
+# 3. 圆角使用:
+#    - 大卡片使用lg (16px)
+#    - 小卡片使用md (12px)
+#    - 按钮使用sm (8px)
+#    - 保持同类型组件圆角一致
+
+# 4. 字体使用:
+#    - 标题使用粗体 (bold/semibold)
+#    - 正文使用常规 (regular)
+#    - 说明文字使用细体 (light)
+#    - 确保字号层次清晰
+
+# 5. 动画使用:
+#    - 快速交互使用fast (150ms)
+#    - 页面切换使用normal (300ms)
+#    - 数值变化使用slow (500ms)
+#    - 确保动画流畅 (≥30fps)
+
+# 6. 性能优化:
+#    - 在低性能设备上自动禁用毛玻璃效果
+#    - 动画性能低于30fps时自动降低复杂度
+#    - 使用图表缓存避免重复计算
+#    - 启用延迟加载减少初始加载时间
+
+# 7. 辅助功能:
+#    - 确保所有交互元素支持键盘导航
+#    - 为图像和图标提供替代文本
+#    - 支持字体大小调整
+#    - 提供减少动画选项
+
+# ============================================================================
+# 版本信息 (Version Information)
+# ============================================================================
+
+version: "1.0.0"
+last_updated: "2024-01-31"
+author: "Classroom Analysis System Team"
